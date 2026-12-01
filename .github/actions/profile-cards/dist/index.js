@@ -59215,8 +59215,11 @@ function renderContributions(data, streaks, theme, legendStyle = DEFAULT_LEGEND)
 		left: shiftLightness(color, shading.left),
 		right: shiftLightness(color, shading.right)
 	}));
-	const trailingDayCount = data.trailing.days.length;
-	const peakDay = Math.max(0, ...data.trailing.days.map((day) => day.count));
+	// ponytail: last 91 days ≈ 3 months; switch to a calendar-month cutoff if exact months matter
+	const recentDays = data.trailing.days.slice(-91);
+	const recentTotal = recentDays.reduce((sum, day) => sum + day.count, 0);
+	const recentDayCount = recentDays.length;
+	const peakDay = Math.max(0, ...recentDays.map((day) => day.count));
 	const tiles = [
 		{
 			label: "Current streak",
@@ -59233,10 +59236,10 @@ function renderContributions(data, streaks, theme, legendStyle = DEFAULT_LEGEND)
 			sub: streaks.longestRange ? formatDateRange(streaks.longestRange.start, streaks.longestRange.end) : "No contributions yet"
 		},
 		{
-			label: "Contributions (past 12 months)",
+			label: "Contributions (past 3 months)",
 			icon: import_lucide.CalendarRange,
-			value: formatInt(data.trailing.total),
-			sub: trailingDayCount === 0 ? void 0 : `Avg ${(data.trailing.total / trailingDayCount).toFixed(1)} / day · peak ${formatInt(peakDay)}`
+			value: formatInt(recentTotal),
+			sub: recentDayCount === 0 ? void 0 : `Avg ${(recentTotal / recentDayCount).toFixed(1)} / day · peak ${formatInt(peakDay)}`
 		}
 	];
 	const tileTop = 60;
