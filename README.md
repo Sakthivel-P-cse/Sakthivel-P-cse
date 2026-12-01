@@ -8,7 +8,7 @@
 
 <a href="https://sakthivel-portfolio-ecru.vercel.app/">Portfolio</a> ·
 <a href="https://linkedin.com/in/sakthivel-p-00152a317/">LinkedIn</a> ·
-<a href="mailto:prsakthivel51@gmail.com">Email</a>
+<a href="https://sakthivel-portfolio-ecru.vercel.app/links">Contact</a>
 
 </div>
 
