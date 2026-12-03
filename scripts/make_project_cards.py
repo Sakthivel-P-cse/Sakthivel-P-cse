@@ -7,7 +7,8 @@ from crt import ALERT, BEAM, DIM, TRACE, Screen, crt_svg, frac, jag, pathd, writ
 
 
 def card(title: str, caption: str, w: int, h: int, cycle: float,
-         draw: Callable[[Screen], None], label: str, linked: bool) -> str:
+         draw: Callable[[Screen], None], label: str, linked: bool,
+         erase: str = "flash", roll_at: float | None = None) -> str:
     """Title and caption are typed in; `draw` adds the animated part; linked cards show VIEW REPO at top right."""
     scr = Screen(cycle)
     scr.text(28, 44, title, "start", 0.4, 15, 3)
@@ -15,7 +16,7 @@ def card(title: str, caption: str, w: int, h: int, cycle: float,
     if linked:
         scr.text(w - 28, 44, "VIEW REPO →", "end", 0.0, 11, 1)
     draw(scr)
-    return crt_svg(w, h, label, scr, inset=10, radius=24)
+    return crt_svg(w, h, label, scr, inset=10, radius=24, roll_at=roll_at, erase=erase)
 
 
 # ---- Viper: leader killed, a follower takes term 2, the old leader catches up from its WAL ----
@@ -50,7 +51,7 @@ def viper() -> str:
     return card(
         "VIPER", "LEADER KILLED → TERM 2 → LOG INTACT", 440, 300, 12.0, _draw_viper,
         "Viper: Raft-backed distributed key-value store with linearizable reads and WAL recovery.",
-        linked=True,
+        linked=True, erase="flicker",
     )
 
 
@@ -176,7 +177,7 @@ def trustchain() -> str:
     return card(
         "TRUSTCHAIN", "TRUST SCORED CONTINUOUSLY, NOT JUST AT LOGIN", 440, 300, 10.0, _draw_trustchain,
         "TrustChain: Continuous zero-trust authentication with RBAC, ABAC, mTLS, replay protection, and trust scoring.",
-        linked=True,
+        linked=True, roll_at=9.6,
     )
 
 
@@ -217,7 +218,7 @@ def causa() -> str:
     return card(
         "CAUSA", "ALERT AT THE EDGE · CAUSE THREE HOPS DOWN", 440, 300, 11.0, _draw_causa,
         "CAUSA: Observability-driven Kubernetes root-cause analysis with metrics, logs, traces, and influence graphs.",
-        linked=False,
+        linked=False, erase="wipe",
     )
 
 
@@ -267,7 +268,7 @@ def autobuild() -> str:
     return card(
         "AUTOBUILD", "KILLED DURING TEST · RESUMED AT TEST, NOT AT PLAN", 900, 260, 13.0, _draw_autobuild,
         "AUTOBUILD: Durable agentic software engineering workflows with Temporal, PostgreSQL, LangGraph, GitHub, and gVisor.",
-        linked=False,
+        linked=False, erase="fade",
     )
 
 

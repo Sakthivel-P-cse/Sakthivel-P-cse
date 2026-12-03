@@ -117,12 +117,33 @@ def _roll(live: str, t: float, cycle: float, w: int, h: int) -> str:
     return f"<g>{jump}{live}</g>{band}"
 
 
+def _erase(kind: str, sx: float, sy: float, sw: float, sh: float, cycle: float) -> str:
+    """How the picture is cleared at the end of each cycle. Every style is live-only and ends blank."""
+    if kind == "flash":  # the whole screen flashes green, then it is blank
+        return (f'<rect class="live" x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{TRACE}" opacity="0">'
+                f'<animate attributeName="opacity" values="0.4;0;0" keyTimes="0;0.04;1" dur="{cycle}s" '
+                f'repeatCount="indefinite"/></rect>')
+    if kind == "wipe":  # a dark band sweeps down over the picture
+        return (f'<rect class="live" x="{sx}" y="{sy - sh}" width="{sw}" height="{sh}" fill="{GLASS}">'
+                f'<animate attributeName="y" values="{sy - sh};{sy - sh};{sy}" keyTimes="0;0.9;1" '
+                f'dur="{cycle}s" repeatCount="indefinite"/></rect>')
+    if kind == "fade":  # the picture dims to black, then cuts
+        return (f'<rect class="live" x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{GLASS}" opacity="0">'
+                f'<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.86;0.99;1" dur="{cycle}s" '
+                f'repeatCount="indefinite"/></rect>')
+    if kind == "flicker":  # two unstable brightness spikes just before the cut
+        return (f'<rect class="live" x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{TRACE}" opacity="0">'
+                f'<animate attributeName="opacity" values="0;0;0.35;0;0.2;0" keyTimes="0;0.93;0.95;0.965;0.98;1" '
+                f'calcMode="discrete" dur="{cycle}s" repeatCount="indefinite"/></rect>')
+    raise ValueError(f"unknown erase style: {kind}")
+
+
 def crt_svg(w: int, h: int, label: str, scr: Screen, extra: str = "",
-            inset: int = 14, radius: int = 34, roll_at: float | None = None) -> str:
+            inset: int = 14, radius: int = 34, roll_at: float | None = None, erase: str = "flash") -> str:
     """The full document: frame, glass, haze, bloom, live and still groups, PAGE flash, vignette, bezel.
 
     `extra` is drawn inside the ink group, before the live group. `roll_at` adds a vertical-hold fault
-    to the live picture at that second of the cycle.
+    to the live picture at that second of the cycle. `erase` picks how the picture is cleared (see _erase).
     """
     sx, sy, sw, sh = inset, inset, w - 2 * inset, h - 2 * inset
     style = (f"g.ink{{fill:{TRACE};stroke:{TRACE};font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}"
@@ -157,9 +178,7 @@ def crt_svg(w: int, h: int, label: str, scr: Screen, extra: str = "",
         extra,
         f'<g class="live">{live}</g><g class="still">{still}</g>',
         "</g>",
-        # PAGE: the whole screen flashes green, then it is blank
-        f'<rect class="live" x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{TRACE}" opacity="0">'
-        f'<animate attributeName="opacity" values="0.4;0;0" keyTimes="0;0.04;1" dur="{scr.cycle}s" repeatCount="indefinite"/></rect>',
+        _erase(erase, sx, sy, sw, sh, scr.cycle),
         f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="url(#curve)"/>',
         "</g>",
         f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="{radius}" fill="none" stroke="{EDGE}" stroke-width="2"/>',

@@ -50,7 +50,7 @@ def build() -> str:
              "Institute of Technology; AIML Intern at Brakes India; Software Developer and AI/ML Intern at Allgigi "
              "Tech. Certifications: Machine Learning Developer (IBM), Data Analytics (Google), Generative AI "
              "Engineering (IBM).")
-    return crt_svg(W, H, label, scr, inset=14, radius=34, roll_at=ROLL_AT)
+    return crt_svg(W, H, label, scr, inset=14, radius=34, roll_at=ROLL_AT, erase="wipe")
 
 
 if __name__ == "__main__":
