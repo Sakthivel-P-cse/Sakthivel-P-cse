@@ -218,7 +218,7 @@ def causa() -> str:
     return card(
         "CAUSA", "ALERT AT THE EDGE · CAUSE THREE HOPS DOWN", 440, 300, 11.0, _draw_causa,
         "CAUSA: Observability-driven Kubernetes root-cause analysis with metrics, logs, traces, and influence graphs.",
-        linked=False, erase="wipe",
+        linked=True, erase="wipe",
     )
 
 

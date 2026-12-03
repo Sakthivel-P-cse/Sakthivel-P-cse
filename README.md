@@ -24,7 +24,7 @@ Each card replays the failure that project is built to survive.
 
 <p align="center">
 <img src="./assets/projects/autobuild.svg" width="100%" alt="AUTOBUILD: Durable agentic software engineering workflows with Temporal, PostgreSQL, LangGraph, GitHub, and gVisor" />
-<img src="./assets/projects/causa.svg" width="49%" alt="CAUSA: Observability-driven Kubernetes root-cause analysis with metrics, logs, traces, and influence graphs" />
+<a href="https://github.com/Sakthivel-P-cse/CAUSA"><img src="./assets/projects/causa.svg" width="49%" alt="CAUSA: Observability-driven Kubernetes root-cause analysis with metrics, logs, traces, and influence graphs" /></a>
 <a href="https://github.com/Sakthivel-P-cse/Viper"><img src="./assets/projects/viper.svg" width="49%" alt="Viper: Raft-backed distributed key-value store with linearizable reads and WAL recovery" /></a>
 <a href="https://github.com/Sakthivel-P-cse/CRDT-based-decentralized-rate-limiting"><img src="./assets/projects/crdt-limiter.svg" width="49%" alt="CRDT rate limiter: Partition-tolerant Go rate limiter using G-Counters, delta gossip, SWIM, and gRPC" /></a>
 <a href="https://github.com/Sakthivel-P-cse/TrustChain-Zero-Trust-Authentication-System-with-Continuous-Trust-Scoring"><img src="./assets/projects/trustchain.svg" width="49%" alt="TrustChain: Continuous zero-trust authentication with RBAC, ABAC, mTLS, replay protection, and trust scoring" /></a>
