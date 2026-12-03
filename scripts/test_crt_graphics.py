@@ -12,6 +12,7 @@ SVG_NS = "{http://www.w3.org/2000/svg}"
 # SVG path (repo-relative) -> strings that must appear as the text of some <text> element
 GRAPHICS: dict[str, list[str]] = {
     "assets/tech-map-crt.svg": ["RAFT", "BACKEND", "STORAGE"],
+    "assets/projects/viper.svg": ["VIPER", "LEADER · T2", "CATCHING UP FROM WAL"],
 }
 
 
