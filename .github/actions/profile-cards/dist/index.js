@@ -59114,14 +59114,14 @@ function calendarThresholds(days) {
 * day to invisibility. Height is redundant decoration over the honest color
 * channel, never the primary encoding.
 */
-const HW = 12;
-const HH = 4;
+const HW = 20;
+const HH = HW / 3;
 const MAX_COLUMN = 54;
 const MIN_COLUMN = 4;
 const GROUND_DROP = 7;
 const SLAB = 8;
-const CALLOUT_ROOM = 22;
-const CALLOUT_LEADER = 12;
+const CALLOUT_ROOM = 40;
+const CALLOUT_LEADER = 30;
 function polygon(points, fill) {
 	return el("polygon", {
 		points: points.map((point) => `${num(point.x)},${num(point.y)}`).join(" "),
@@ -59135,7 +59135,7 @@ function polygon(points, fill) {
 * them, the way the flat calendar separates its squares.
 */
 function dayColumn(x, y, height, faces) {
-	const hw = 10.8;
+	const hw = HW * .9;
 	const hh = HH * hw / HW;
 	const cy = y + HH;
 	const top = [
@@ -59200,9 +59200,12 @@ function toWeeks(days) {
 	return range(Math.ceil(days.length / 7)).map((week) => days.slice(week * 7, week * 7 + 7));
 }
 function renderContributions(data, streaks, theme, legendStyle = DEFAULT_LEGEND) {
-	const weeks = toWeeks(data.trailing.days);
+	// ponytail: last 26 weeks ≈ 6 months; switch to a calendar-month cutoff if exact months matter
+	const weeks = toWeeks(data.trailing.days).slice(-26);
+	const windowDays = weeks.flat();
+	const windowTotal = windowDays.reduce((sum, day) => sum + day.count, 0);
 	const weekCount = weeks.length;
-	const maxCount = Math.max(1, ...data.trailing.days.map((day) => day.count));
+	const maxCount = Math.max(1, ...windowDays.map((day) => day.count));
 	const shading = theme.id === "dark" ? {
 		left: -.04,
 		right: -.1
@@ -59245,7 +59248,7 @@ function renderContributions(data, streaks, theme, legendStyle = DEFAULT_LEGEND)
 	const tileTop = 60;
 	const { svg: tilesSvg, height: tileHeight } = tileRow(theme, tiles, tileTop);
 	const inner = 798;
-	const minPx = -84;
+	const minPx = -7 * HW;
 	const originX = 24 + (inner - ((weekCount - 1) * HW + HW - minPx)) / 2 - minPx;
 	const peak = weeks.flatMap((week, w) => week.map((day, d) => ({
 		day,
@@ -59254,14 +59257,14 @@ function renderContributions(data, streaks, theme, legendStyle = DEFAULT_LEGEND)
 	}))).reduce((best, entry) => best === void 0 || entry.day.count > best.day.count ? entry : best, void 0);
 	const calloutRoom = peak === void 0 ? 0 : Math.max(0, CALLOUT_ROOM - (peak.w + peak.d) * HH);
 	const originY = tileTop + tileHeight + 18 + calloutRoom + MAX_COLUMN;
-	const groundBottom = originY + (weekCount - 1 + 6) * HH + 8 + SLAB;
+	const groundBottom = originY + (weekCount + 7) * HH + SLAB;
 	const monthTicks = weeks.flatMap((week, w) => {
 		const firstOfMonth = week.find((day) => day.date.endsWith("-01"));
 		if (!firstOfMonth) return [];
 		const label = formatDate(firstOfMonth.date, false).split(" ")[0] ?? "";
 		return [el("text", {
 			x: originX + (w - 6) * HW - HW - 8,
-			y: originY + (w + 6) * HH + 8 + 4 + SLAB,
+			y: originY + (w + 8) * HH + 4 + SLAB,
 			class: "t-tick",
 			"text-anchor": "end"
 		}, textNode(label))];
@@ -59277,11 +59280,11 @@ function renderContributions(data, streaks, theme, legendStyle = DEFAULT_LEGEND)
 	};
 	const front = {
 		x: originX + (lastWeek - 6) * HW,
-		y: originY + (lastWeek + 6) * HH + 8
+		y: originY + (lastWeek + 8) * HH
 	};
 	const left = {
-		x: originX - 84,
-		y: originY + 24 + HH
+		x: originX - 7 * HW,
+		y: originY + 7 * HH
 	};
 	const down = (point) => ({
 		x: point.x,
@@ -59337,7 +59340,7 @@ function renderContributions(data, streaks, theme, legendStyle = DEFAULT_LEGEND)
 	const callout = (() => {
 		if (peak === void 0 || peak.day.count === 0) return "";
 		const x = originX + (peak.w - peak.d) * HW;
-		const topY = originY + (peak.w + peak.d) * HH + HH - HH * 10.8 / HW - MAX_COLUMN;
+		const topY = originY + (peak.w + peak.d) * HH + HH - HH * .9 - MAX_COLUMN;
 		const label = `${formatInt(peak.day.count)} · ${formatDate(peak.day.date, false).toUpperCase()}`;
 		const half = (label.length + 5) * 3.2;
 		const labelX = Math.min(822 - half, Math.max(24 + half, x));
@@ -59374,7 +59377,7 @@ function renderContributions(data, streaks, theme, legendStyle = DEFAULT_LEGEND)
 	});
 	const legendY = groundBottom + 22;
 	const scale = legendStyle === "scale" ? {
-		thresholds: calendarThresholds(data.trailing.days),
+		thresholds: calendarThresholds(windowDays),
 		unit: "per day"
 	} : void 0;
 	const legend = rampLegend(theme, 24, legendY, scale === void 0 ? {} : { scale });
@@ -59390,8 +59393,8 @@ function renderContributions(data, streaks, theme, legendStyle = DEFAULT_LEGEND)
 		icon: import_lucide.CalendarDays,
 		height,
 		title: "Contributions",
-		note: `2 accounts · past 12 months · streaks over all years · ${privacyNote(data.trailing.includesPrivate)}`,
-		description: `Combined contribution activity for ${data.login} and Sakthivel-51: ${formatInt(data.trailing.total)} contributions in the past 12 months, current streak ${formatInt(streaks.current)} days, longest streak ${formatInt(streaks.longest)} days.`,
+		note: `2 accounts · past 6 months · streaks over all years · ${privacyNote(data.trailing.includesPrivate)}`,
+		description: `Combined contribution activity for ${data.login} and Sakthivel-51: ${formatInt(windowTotal)} contributions in the past 6 months, current streak ${formatInt(streaks.current)} days, longest streak ${formatInt(streaks.longest)} days.`,
 		extraCss: `.iso{opacity:0;animation:rise .5s cubic-bezier(.2,.7,.3,1) forwards}`
 	}, el("g", { class: "fade" }, tilesSvg), el("g", { class: "fade" }, groundShadow, slab), ...weekGroups, el("g", { class: "fade" }, ...monthTicks, ...weekdayTicks, callout), legend, caption);
 }
