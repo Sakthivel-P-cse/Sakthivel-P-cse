@@ -46,16 +46,8 @@
     .section { margin-top: 42px; }
     h2 { margin: 0 0 18px; padding-bottom: 11px; border-bottom: 1px solid var(--line); font-size: 22px; letter-spacing: -.02em; }
     .section-note { color: var(--muted); margin: -7px 0 17px; font-size: 14px; }
-    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .project { display: block; min-height: 144px; padding: 17px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; background: #0a0f15; transition: border-color .18s, transform .18s; }
-    .project:hover { border-color: #3fb950; transform: translateY(-2px); }
-    .project strong { color: #58a6ff; font-size: 15px; }
-    .project p { margin: 10px 0 15px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .language { color: #c9d1d9; font-size: 12px; }
-    .language::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--cyan); }
-    .focus { display: grid; grid-template-columns: 155px 1fr; gap: 10px 18px; margin: 0; font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .focus dt { color: var(--cyan); }
-    .focus dd { margin: 0; color: #c9d1d9; }
+    .cards { display: grid; gap: 14px; }
+    .cards img { display: block; width: 100%; height: auto; }
     .activity { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 9px; }
     .footer { margin-top: 42px; padding-top: 17px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 12px; }
     .footer a { color: #58a6ff; text-decoration: none; }
@@ -66,10 +58,6 @@
       .repo-tabs { gap: 12px; }
       .document { width: min(100% - 30px, 820px); padding-top: 34px; }
       .role { font-size: 15px; }
-      .projects { grid-template-columns: 1fr; }
-      .project { min-height: auto; }
-      .focus { grid-template-columns: 1fr; gap: 2px; }
-      .focus dd { margin-bottom: 10px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
@@ -105,24 +93,18 @@
       <section class="section" aria-labelledby="projects-title">
         <h2 id="projects-title">Selected work</h2>
         <p class="section-note">Systems built to handle real-world constraints.</p>
-        <div class="projects">
-          <div class="project"><strong>AUTOBUILD</strong><p>Durable agentic software engineering workflows with Temporal, PostgreSQL, LangGraph, GitHub, and gVisor.</p><span class="language">AI agents · LangGraph · Temporal</span></div>
-          <div class="project"><strong>CAUSA</strong><p>Observability-driven Kubernetes root-cause analysis using metrics, logs, traces, and influence graphs.</p><span class="language">Kubernetes · Observability</span></div>
-          <a class="project" href="https://github.com/Sakthivel-P-cse/TrustChain-Zero-Trust-Authentication-System-with-Continuous-Trust-Scoring"><strong>TrustChain</strong><p>Continuous zero-trust authentication with policy controls, mTLS, replay protection, and trust scoring.</p><span class="language">Security · Go</span></a>
-          <a class="project" href="https://github.com/Sakthivel-P-cse/CRDT-based-decentralized-rate-limiting"><strong>CRDT rate limiter</strong><p>Partition-tolerant rate limiting with G-Counters, delta gossip, SWIM, and gRPC.</p><span class="language">Go · CRDT</span></a>
-          <a class="project" href="https://github.com/Sakthivel-P-cse/Viper"><strong>Viper</strong><p>Raft-backed distributed key-value store with linearizable reads and WAL recovery.</p><span class="language">Go · Distributed systems</span></a>
+        <div class="cards">
+          <img src="./assets/projects/autobuild.svg" alt="AUTOBUILD: Durable agentic software engineering workflows with Temporal, PostgreSQL, LangGraph, GitHub, and gVisor">
+          <img src="./assets/projects/causa.svg" alt="CAUSA: Observability-driven Kubernetes root-cause analysis with metrics, logs, traces, and influence graphs">
+          <a href="https://github.com/Sakthivel-P-cse/TrustChain-Zero-Trust-Authentication-System-with-Continuous-Trust-Scoring"><img src="./assets/projects/trustchain.svg" alt="TrustChain: Continuous zero-trust authentication with RBAC, ABAC, mTLS, replay protection, and trust scoring"></a>
+          <a href="https://github.com/Sakthivel-P-cse/CRDT-based-decentralized-rate-limiting"><img src="./assets/projects/crdt-limiter.svg" alt="CRDT rate limiter: Partition-tolerant Go rate limiter using G-Counters, delta gossip, SWIM, and gRPC"></a>
+          <a href="https://github.com/Sakthivel-P-cse/Viper"><img src="./assets/projects/viper.svg" alt="Viper: Raft-backed distributed key-value store with linearizable reads and WAL recovery"></a>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="focus-title">
-        <h2 id="focus-title">Engineering focus</h2>
-        <dl class="focus">
-          <dt>AI infrastructure</dt><dd>LangGraph · RAG · Temporal · MCP</dd>
-          <dt>distributed systems</dt><dd>Raft · CRDTs · Gossip · SWIM · gRPC</dd>
-          <dt>backend platforms</dt><dd>Go · Python · TypeScript · Java · SQL</dd>
-          <dt>observability</dt><dd>Prometheus · Loki · Tempo · Kubernetes</dd>
-          <dt>data systems</dt><dd>PostgreSQL · Redis · Qdrant · FAISS</dd>
-        </dl>
+      <section class="section" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience &amp; certifications</h2>
+        <figure class="terminal"><img src="./assets/boot-log.svg" alt="Experience: AIML Intern at Brakes India; Software Developer and AI/ML Intern at Allgigi Tech; BE Computer Science Engineering, Chennai Institute of Technology. Certifications: Machine Learning Developer (IBM), Data Analytics (Google), Generative AI Engineering (IBM)."></figure>
       </section>
 
       <section class="section" aria-labelledby="activity-title">

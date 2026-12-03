@@ -76,6 +76,18 @@ class CrtGraphicsTest(unittest.TestCase):
             with self.subTest(fact=fact):
                 self.assertIn(fact, texts)
 
+    def test_readme_links(self):
+        readme = read("README.md")
+        for rel in ("assets/projects/autobuild.svg", "assets/projects/causa.svg", "assets/projects/trustchain.svg",
+                    "assets/projects/crdt-limiter.svg", "assets/projects/viper.svg", "assets/boot-log.svg"):
+            with self.subTest(path=rel):
+                self.assertIn(rel, readme)
+        for repo in ("TrustChain-Zero-Trust-Authentication-System-with-Continuous-Trust-Scoring",
+                     "CRDT-based-decentralized-rate-limiting", "Viper"):
+            with self.subTest(repo=repo):
+                self.assertRegex(readme, rf'<a href="https://github.com/Sakthivel-P-cse/{repo}"><img ')
+        self.assertNotIn("cat focus.txt", readme)
+
 
 if __name__ == "__main__":
     unittest.main()
