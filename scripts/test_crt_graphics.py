@@ -13,6 +13,7 @@ SVG_NS = "{http://www.w3.org/2000/svg}"
 GRAPHICS: dict[str, list[str]] = {
     "assets/tech-map-crt.svg": ["RAFT", "BACKEND", "STORAGE"],
     "assets/projects/viper.svg": ["VIPER", "LEADER · T2", "CATCHING UP FROM WAL"],
+    "assets/projects/crdt-limiter.svg": ["CRDT RATE LIMITER", "PARTITION", "[3,2,3] = 8"],
 }
 
 
