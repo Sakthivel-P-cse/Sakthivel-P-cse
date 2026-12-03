@@ -3,7 +3,7 @@
 import random
 from typing import Callable
 
-from crt import ALERT, DIM, TRACE, Screen, crt_svg, frac, jag, pathd, write
+from crt import ALERT, BEAM, DIM, TRACE, Screen, crt_svg, frac, jag, pathd, write
 
 
 def card(title: str, caption: str, w: int, h: int, cycle: float,
@@ -256,11 +256,77 @@ def _draw_causa(scr: Screen) -> None:
     scr.text(404, 200, "ROOT CAUSE", "end", 7.0, 11, 1.5, ALERT)
 
 
+# ---- AUTOBUILD: a worker dies mid-TEST, a second worker replays the event history and resumes ----
+
+AUTO_STEPS = ["PLAN", "CODE", "TEST", "REVIEW", "PR"]
+AUTO_X = {"PLAN": 140, "CODE": 290, "TEST": 440, "REVIEW": 590, "PR": 740}
+AUTO_DONE = {"PLAN": 2.2, "CODE": 3.2, "TEST": 7.5, "REVIEW": 8.6, "PR": 9.6}
+
+
+def autobuild() -> str:
+    return card(
+        "AUTOBUILD", "KILLED DURING TEST · RESUMED AT TEST, NOT AT PLAN", 900, 260, 13.0, _draw_autobuild,
+        "AUTOBUILD: Durable agentic software engineering workflows with Temporal, PostgreSQL, LangGraph, GitHub, and gVisor.",
+        linked=False,
+    )
+
+
+def _worker(scr: Screen, name: str, step: str, t_on: float, t_off: float | None = None) -> None:
+    x = AUTO_X[step]
+    scr.show(f'<circle cx="{x}" cy="180" r="6" fill="{BEAM}"/>'
+             f'<text x="{x + 11}" y="184" font-size="11">{name}</text>', t_on, t_off)
+
+
+def _draw_autobuild(scr: Screen) -> None:
+    for step in AUTO_STEPS:
+        x = AUTO_X[step]
+        scr.show(f'<rect x="{x - 55}" y="120" width="110" height="40" rx="4" fill="none" stroke="{TRACE}" '
+                 f'stroke-width="1.5"/>', 0.5)
+        scr.text(x, 146, step, "middle", 0.6, 12, 2)
+    for a, b in zip(AUTO_STEPS, AUTO_STEPS[1:]):
+        scr.line([(AUTO_X[a] + 55, 140), (AUTO_X[b] - 55, 140)], 0.5, 1.5)
+
+    # GVISOR SANDBOX bracket over CODE and TEST
+    scr.show(f'<path d="M235 110L235 100L495 100L495 110" fill="none" stroke="{DIM}" stroke-width="1" '
+             f'stroke-dasharray="3 3"/>', 0.5)
+    scr.text(365, 94, "GVISOR SANDBOX", "middle", 0.8, 11, 1.5, DIM)
+    scr.show(f'<text x="60" y="204" font-size="11" letter-spacing="1.5">EVENT HISTORY</text>', 0.5)
+
+    # worker 1 runs PLAN, CODE, TEST, then dies at TEST
+    _worker(scr, "W1", "PLAN", 1.5, 2.5)
+    _worker(scr, "W1", "CODE", 2.5, 3.5)
+    _worker(scr, "W1", "TEST", 3.5, 5.3)
+    scr.show(f'<circle cx="{AUTO_X["TEST"]}" cy="180" r="6" fill="{ALERT}"/>'
+             f'<path d="M{AUTO_X["TEST"] - 4} 176L{AUTO_X["TEST"] + 4} 184M{AUTO_X["TEST"] + 4} 176L{AUTO_X["TEST"] - 4} 184" '
+             f'stroke="{BEAM}" stroke-width="1.5"/>', 4.3, 5.3)
+    scr.text(440, 74, "WORKER KILLED", "middle", 4.3, 11, 1.5, ALERT)
+
+    # each completed step fills its box and adds a history tick
+    for i, step in enumerate(AUTO_STEPS):
+        t = AUTO_DONE[step]
+        x = AUTO_X[step]
+        scr.show(f'<rect x="{x - 55}" y="120" width="110" height="40" rx="4" fill="{DIM}"/>', t)
+        scr.show(f'<rect x="{200 + 18 * i}" y="193" width="8" height="14" fill="{TRACE}"/>', t)
+
+    # worker 2 replays from PLAN, the first two ticks flash again, then it finishes TEST, REVIEW and PR
+    scr.show(f'<text x="140" y="74" font-size="11" letter-spacing="1.5" text-anchor="middle" '
+             f'fill="{TRACE}">REPLAY HISTORY</text>', 5.3)
+    _worker(scr, "W2", "PLAN", 5.3, 5.7)
+    _worker(scr, "W2", "CODE", 5.7, 6.1)
+    _worker(scr, "W2", "TEST", 6.1, 7.5)
+    _worker(scr, "W2", "REVIEW", 7.5, 8.6)
+    _worker(scr, "W2", "PR", 8.6)
+    for i, t in enumerate((5.6, 5.95)):
+        scr.show(f'<rect x="{200 + 18 * i}" y="193" width="8" height="14" fill="{BEAM}"/>', t, t + 0.25)
+    scr.text(740, 74, "PR OPENED", "middle", 10.0, 11, 1.5)
+
+
 CARDS: list[tuple[str, Callable[[], str]]] = [
     ("assets/projects/viper.svg", viper),
     ("assets/projects/crdt-limiter.svg", crdt_limiter),
     ("assets/projects/trustchain.svg", trustchain),
     ("assets/projects/causa.svg", causa),
+    ("assets/projects/autobuild.svg", autobuild),
 ]
 
 
