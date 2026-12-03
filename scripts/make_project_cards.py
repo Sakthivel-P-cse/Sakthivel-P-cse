@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Project cards: each one replays the failure its project is built to survive."""
+import random
 from typing import Callable
 
-from crt import ALERT, DIM, TRACE, Screen, crt_svg, frac, pathd, write
+from crt import ALERT, DIM, TRACE, Screen, crt_svg, frac, jag, pathd, write
 
 
 def card(title: str, caption: str, w: int, h: int, cycle: float,
@@ -157,9 +158,55 @@ def _draw_crdt(scr: Screen) -> None:
     scr.text(312, 253, "LIMIT 10", "start", 7.6, 11, 1.5)
 
 
+# ---- TrustChain: the trust score drifts, a replayed token drops it under the line, the session is revoked ----
+
+TRUST_POINTS = [(40, 100), (120, 96), (190, 98), (205, 132), (235, 118), (285, 112), (300, 205), (318, 212)]
+
+
+def _trust_line() -> list[tuple[float, float]]:
+    """The trust trace with a little noise, one jagged run per segment."""
+    rng = random.Random(3)  # same noise on every run
+    pts = [TRUST_POINTS[0]]
+    for a, b in zip(TRUST_POINTS, TRUST_POINTS[1:]):
+        pts += jag(rng, a, b, 2, 0.04)[1:]
+    return pts
+
+
+def trustchain() -> str:
+    return card(
+        "TRUSTCHAIN", "TRUST SCORED CONTINUOUSLY, NOT JUST AT LOGIN", 440, 300, 10.0, _draw_trustchain,
+        "TrustChain: Continuous zero-trust authentication with RBAC, ABAC, mTLS, replay protection, and trust scoring.",
+        linked=True,
+    )
+
+
+def _draw_trustchain(scr: Screen) -> None:
+    scr.show(f'<rect x="40" y="70" width="360" height="155" fill="none" stroke="{DIM}" stroke-width="1"/>', 0.5)
+    for x in range(40, 401, 40):  # DIM ticks on the time axis
+        scr.show(f'<line x1="{x}" y1="225" x2="{x}" y2="229" stroke="{DIM}" stroke-width="1"/>', 0.5)
+    scr.show(f'<line x1="40" y1="185" x2="400" y2="185" stroke="{DIM}" stroke-width="1" '
+             f'stroke-dasharray="3 4"/>', 0.5)
+    scr.show(f'<text x="48" y="178" font-size="11" fill="{DIM}">REVOKE BELOW</text>', 0.5)
+
+    trace = _trust_line()
+    scr.line(trace, 1.0, 7.0, 2.0)
+    # from the crossing on, the same trace turns ALERT once the replayed token lands
+    scr.line([p for p in trace if p[0] >= 294], 6.2, 7.0, 2.0, color=ALERT)
+
+    # event markers on the top edge, each labelled as the beam reaches it
+    for x, t, label, color in ((120, 2.0, "MTLS OK", None), (205, 3.4, "NEW DEVICE", None),
+                               (300, 6.1, "REPLAYED TOKEN", ALERT)):
+        scr.show(f'<line x1="{x}" y1="70" x2="{x}" y2="78" stroke="{DIM}" stroke-width="1"/>', t)
+        anchor = "start" if label == "REPLAYED TOKEN" else "middle"
+        x_label = 296 if label == "REPLAYED TOKEN" else x
+        scr.text(x_label, 62, label, anchor, t, 11, 1, color)
+    scr.text(318, 140, "SESSION REVOKED", "start", 7.2, 11, 0.5, ALERT)
+
+
 CARDS: list[tuple[str, Callable[[], str]]] = [
     ("assets/projects/viper.svg", viper),
     ("assets/projects/crdt-limiter.svg", crdt_limiter),
+    ("assets/projects/trustchain.svg", trustchain),
 ]
 
 
