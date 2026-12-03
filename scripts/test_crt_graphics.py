@@ -17,6 +17,7 @@ GRAPHICS: dict[str, list[str]] = {
     "assets/projects/trustchain.svg": ["TRUSTCHAIN", "REPLAYED TOKEN", "SESSION REVOKED"],
     "assets/projects/causa.svg": ["CAUSA", "LATENCY ALERT", "ROOT CAUSE"],
     "assets/projects/autobuild.svg": ["AUTOBUILD", "WORKER KILLED", "REPLAY HISTORY", "PR OPENED"],
+    "assets/boot-log.svg": ["[  OK  ]", "login:"],
 }
 
 
@@ -67,6 +68,13 @@ class CrtGraphicsTest(unittest.TestCase):
             for want in required:
                 with self.subTest(path=rel, text=want):
                     self.assertTrue(any(want in t for t in texts), f"no <text> contains {want!r}")
+
+    def test_boot_log_facts(self):
+        texts = " ".join("".join(el.itertext()) for el in ET.fromstring(read("assets/boot-log.svg")).iter(f"{SVG_NS}text"))
+        for fact in ("Brakes India", "Allgigi Tech", "Chennai Institute of Technology",
+                     "Machine Learning Developer", "Data Analytics", "Generative AI Engineering"):
+            with self.subTest(fact=fact):
+                self.assertIn(fact, texts)
 
 
 if __name__ == "__main__":

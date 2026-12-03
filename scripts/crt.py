@@ -59,7 +59,7 @@ class Screen:
         return path
 
     def text(self, x: float, y: float, value: str, anchor: str, t0: float, size: int = 12,
-             spacing: float = 1, color: str | None = None) -> None:
+             spacing: float = 1, color: str | None = None, step: float = 0.045) -> None:
         """Types the value one character at a time from t0."""
         i = len(self.labels)
         fill = f' fill="{color}"' if color else ""
@@ -69,7 +69,7 @@ class Screen:
         cw = size / 12 * CW + spacing
         full = len(value) * cw
         x0 = {"start": x, "end": x - full, "middle": x - full / 2}[anchor] - 3
-        step = 0.045  # the beam writes one character at a time
+        # step: seconds per character, the beam writes one character at a time
         times = ["0"] + [frac(t0 + k * step, self.cycle) for k in range(len(value) + 1)]
         widths = ["0"] + [f"{(k + 1) * cw:.1f}" for k in range(len(value))] + [f"{full + 8:.1f}"]
         self.defs.append(
@@ -106,11 +106,23 @@ class Screen:
         return "".join(m[pick] for m in self.marks + self.labels)
 
 
+def _roll(live: str, t: float, cycle: float, w: int, h: int) -> str:
+    """Vertical-hold fault at time t: the picture jumps up, a dark band rolls down over it, then it locks."""
+    a, b = frac(t, cycle), frac(t + 0.2, cycle)
+    jump = (f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -18;0 0;0 0" '
+            f'keyTimes="0;{a};{b};1" calcMode="discrete" dur="{cycle}s" repeatCount="indefinite"/>')
+    band = (f'<rect x="0" y="-60" width="{w}" height="60" fill="{GLASS}">'
+            f'<animate attributeName="y" values="-60;-60;{h};{h}" keyTimes="0;{a};{b};1" calcMode="linear" '
+            f'dur="{cycle}s" repeatCount="indefinite"/></rect>')
+    return f"<g>{jump}{live}</g>{band}"
+
+
 def crt_svg(w: int, h: int, label: str, scr: Screen, extra: str = "",
-            inset: int = 14, radius: int = 34) -> str:
+            inset: int = 14, radius: int = 34, roll_at: float | None = None) -> str:
     """The full document: frame, glass, haze, bloom, live and still groups, PAGE flash, vignette, bezel.
 
-    `extra` is drawn inside the ink group, before the live group.
+    `extra` is drawn inside the ink group, before the live group. `roll_at` adds a vertical-hold fault
+    to the live picture at that second of the cycle.
     """
     sx, sy, sw, sh = inset, inset, w - 2 * inset, h - 2 * inset
     style = (f"g.ink{{fill:{TRACE};stroke:{TRACE};font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}"
@@ -118,6 +130,8 @@ def crt_svg(w: int, h: int, label: str, scr: Screen, extra: str = "",
              ".still{display:none}"
              "@media (prefers-reduced-motion:reduce){.live{display:none}.still{display:inline}}")
     live = scr.render(True)
+    if roll_at is not None:
+        live = _roll(live, roll_at, scr.cycle, w, h)
     still = scr.render(False)
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
