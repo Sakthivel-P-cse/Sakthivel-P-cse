@@ -15,7 +15,7 @@ GRAPHICS: dict[str, list[str]] = {
     "assets/projects/viper.svg": ["VIPER", "LEADER · T2", "CATCHING UP FROM WAL"],
     "assets/projects/crdt-limiter.svg": ["CRDT RATE LIMITER", "PARTITION", "[3,2,3] = 8"],
     "assets/projects/trustchain.svg": ["TRUSTCHAIN", "REPLAYED TOKEN", "SESSION REVOKED"],
-    "assets/projects/causa.svg": ["CAUSA", "LATENCY ALERT", "ROOT CAUSE"],
+    "assets/projects/causa.svg": ["CAUSA", "VIEW REPO", "LATENCY ALERT", "ROOT CAUSE"],
     "assets/projects/autobuild.svg": ["AUTOBUILD", "WORKER KILLED", "REPLAY HISTORY", "PR OPENED"],
     "assets/boot-log.svg": ["[  OK  ]", "login:"],
 }
@@ -83,7 +83,7 @@ class CrtGraphicsTest(unittest.TestCase):
             with self.subTest(path=rel):
                 self.assertIn(rel, readme)
         for repo in ("TrustChain-Zero-Trust-Authentication-System-with-Continuous-Trust-Scoring",
-                     "CRDT-based-decentralized-rate-limiting", "Viper"):
+                     "CRDT-based-decentralized-rate-limiting", "Viper", "CAUSA"):
             with self.subTest(repo=repo):
                 self.assertRegex(readme, rf'<a href="https://github.com/Sakthivel-P-cse/{repo}"><img ')
         self.assertNotIn("cat focus.txt", readme)
