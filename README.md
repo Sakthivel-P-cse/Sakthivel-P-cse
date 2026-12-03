@@ -18,41 +18,25 @@ Contribution activity combines the public calendars of Sakthivel-P-cse and Sakth
 
 <img src="./assets/cards.dark.svg" width="100%" alt="Contribution activity, streaks, and language treemap" />
 
-## `$ cat projects.txt`
+## `$ ls ~/projects`
 
-| Project | What it does |
-| --- | --- |
-| AUTOBUILD | Durable agentic software engineering workflows with Temporal, PostgreSQL, LangGraph, GitHub, and gVisor |
-| CAUSA | Observability-driven Kubernetes root-cause analysis with metrics, logs, traces, and influence graphs |
-| [TrustChain](https://github.com/Sakthivel-P-cse/TrustChain-Zero-Trust-Authentication-System-with-Continuous-Trust-Scoring) | Continuous zero-trust authentication with RBAC, ABAC, mTLS, replay protection, and trust scoring |
-| [CRDT rate limiter](https://github.com/Sakthivel-P-cse/CRDT-based-decentralized-rate-limiting) | Partition-tolerant Go rate limiter using G-Counters, delta gossip, SWIM, and gRPC |
-| [Viper](https://github.com/Sakthivel-P-cse/Viper) | Raft-backed distributed key-value store with linearizable reads and WAL recovery |
+Each card replays the failure that project is built to survive.
 
-## `$ cat focus.txt`
+<p align="center">
+<img src="./assets/projects/autobuild.svg" width="100%" alt="AUTOBUILD: Durable agentic software engineering workflows with Temporal, PostgreSQL, LangGraph, GitHub, and gVisor" />
+<img src="./assets/projects/causa.svg" width="49%" alt="CAUSA: Observability-driven Kubernetes root-cause analysis with metrics, logs, traces, and influence graphs" />
+<a href="https://github.com/Sakthivel-P-cse/Viper"><img src="./assets/projects/viper.svg" width="49%" alt="Viper: Raft-backed distributed key-value store with linearizable reads and WAL recovery" /></a>
+<a href="https://github.com/Sakthivel-P-cse/CRDT-based-decentralized-rate-limiting"><img src="./assets/projects/crdt-limiter.svg" width="49%" alt="CRDT rate limiter: Partition-tolerant Go rate limiter using G-Counters, delta gossip, SWIM, and gRPC" /></a>
+<a href="https://github.com/Sakthivel-P-cse/TrustChain-Zero-Trust-Authentication-System-with-Continuous-Trust-Scoring"><img src="./assets/projects/trustchain.svg" width="49%" alt="TrustChain: Continuous zero-trust authentication with RBAC, ABAC, mTLS, replay protection, and trust scoring" /></a>
+</p>
 
-```text
-AI infrastructure      :: LangGraph · RAG · Temporal · MCP
-distributed systems   :: Raft · CRDTs · Gossip · SWIM · gRPC
-backend platforms      :: Go · Python · TypeScript · Java · SQL
-observability          :: Prometheus · Loki · Tempo · Kubernetes
-storage                :: PostgreSQL · Redis · Qdrant · FAISS
-```
+## `$ journalctl -b` — experience & certifications
 
-## `$ cat experience.txt`
-
-- AIML Intern at Brakes India
-- Software Developer & AI/ML Intern at Allgigi Tech
-- BE Computer Science Engineering, Chennai Institute of Technology
-
-## `$ cat certifications.txt`
-
-- Certified Machine Learning Developer — IBM
-- Certified Data Analytics — Google
-- Generative AI Engineering — IBM
+<img src="./assets/boot-log.svg" width="100%" alt="Experience: AIML Intern at Brakes India; Software Developer & AI/ML Intern at Allgigi Tech; BE Computer Science Engineering, Chennai Institute of Technology. Certifications: Certified Machine Learning Developer (IBM), Certified Data Analytics (Google), Generative AI Engineering (IBM)." />
 
 <div align="center">
 
-<sub>Built with Python, SVG, GitHub Actions, and a little terminal nostalgia.</sub>
+<sub>Every graphic on this page is drawn by a Python script in scripts/. GitHub Actions redraws the activity cards every hour.</sub>
 
 </div>
 
