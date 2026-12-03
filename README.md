@@ -2,6 +2,8 @@
 
 <img src="./assets/banner.gif" width="100%" alt="Profile banner" />
 
+<img src="./assets/tech-map-crt.svg" width="100%" alt="Tech map: a CRT beam draws branches from one root to distributed systems, AI infrastructure, backend, observability and storage, and their tools" />
+
 <p><b>AI Infrastructure · Distributed Systems · Backend Engineering</b></p>
 
 <a href="https://sakthivel-portfolio-ecru.vercel.app/">Portfolio</a> ·
