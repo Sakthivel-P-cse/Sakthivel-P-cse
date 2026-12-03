@@ -15,6 +15,7 @@ GRAPHICS: dict[str, list[str]] = {
     "assets/projects/viper.svg": ["VIPER", "LEADER · T2", "CATCHING UP FROM WAL"],
     "assets/projects/crdt-limiter.svg": ["CRDT RATE LIMITER", "PARTITION", "[3,2,3] = 8"],
     "assets/projects/trustchain.svg": ["TRUSTCHAIN", "REPLAYED TOKEN", "SESSION REVOKED"],
+    "assets/projects/causa.svg": ["CAUSA", "LATENCY ALERT", "ROOT CAUSE"],
 }
 
 

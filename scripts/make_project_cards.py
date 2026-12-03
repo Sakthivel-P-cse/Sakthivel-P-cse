@@ -203,10 +203,64 @@ def _draw_trustchain(scr: Screen) -> None:
     scr.text(318, 140, "SESSION REVOKED", "start", 7.2, 11, 0.5, ALERT)
 
 
+# ---- CAUSA: an alert at the edge, the beam walks back three hops to the database ----
+
+CAUSA_NODES = {"GATEWAY": (70, 110), "CART": (190, 90), "AUTH": (190, 170),
+               "PAYMENTS": (300, 120), "QUEUE": (300, 200), "DB": (390, 160)}
+CAUSA_EDGES = [("GATEWAY", "CART"), ("GATEWAY", "AUTH"), ("CART", "PAYMENTS"),
+               ("AUTH", "QUEUE"), ("PAYMENTS", "DB"), ("QUEUE", "DB")]
+CAUSA_LABEL_ABOVE = {"GATEWAY", "CART", "PAYMENTS"}  # the others sit below, clear of the links
+WALK = [("GATEWAY", "CART"), ("CART", "PAYMENTS"), ("PAYMENTS", "DB")]
+
+
+def causa() -> str:
+    return card(
+        "CAUSA", "ALERT AT THE EDGE · CAUSE THREE HOPS DOWN", 440, 300, 11.0, _draw_causa,
+        "CAUSA: Observability-driven Kubernetes root-cause analysis with metrics, logs, traces, and influence graphs.",
+        linked=False,
+    )
+
+
+def _draw_causa(scr: Screen) -> None:
+    nodes = CAUSA_NODES
+    for a, b in CAUSA_EDGES:
+        scr.line([nodes[a], nodes[b]], 0.5, 2.0, 1.6)
+    for name, (x, y) in nodes.items():
+        scr.show(f'<rect x="{x - 8}" y="{y - 8}" width="16" height="16" fill="{TRACE}"/>', 0.5)
+        ly = y - 22 if name in CAUSA_LABEL_ABOVE else y + 22
+        scr.text(x, ly, name, "middle", 0.6, 11, 1.5)
+
+    # 2.5: the gateway goes ALERT and a ring pulses around it until the end
+    gx, gy = nodes["GATEWAY"]
+    scr.show(f'<rect x="{gx - 8}" y="{gy - 8}" width="16" height="16" fill="{ALERT}"/>', 2.5)
+    scr.show(f'<circle cx="{gx}" cy="{gy}" r="14" fill="none" stroke="{ALERT}" stroke-width="1.5">'
+             f'<animate attributeName="r" values="14;22" dur="1.4s" repeatCount="indefinite"/>'
+             f'<animate attributeName="opacity" values="1;0" dur="1.4s" repeatCount="indefinite"/></circle>', 2.5)
+    scr.text(gx, 66, "LATENCY ALERT", "middle", 2.5, 11, 1.5, ALERT)
+
+    # 3.2-6.4: the beam walks back hop by hop; each hop carries metric, log and trace packets
+    for i, (a, b) in enumerate(WALK):
+        t0 = 3.2 + i * 1.07
+        path = [nodes[a], nodes[b]]
+        scr.line(path, t0, t0 + 0.9, 3.0)
+        for k in range(3):
+            scr.dot(pathd(path), t0 + k * 0.15, t0 + 0.6 + k * 0.15)
+
+    # 6.8: reticle on the database, root cause typed under its label
+    dx, dy = nodes["DB"]
+    corners = [((dx - 14, dy - 14), (1, 0), (0, 1)), ((dx + 14, dy - 14), (-1, 0), (0, 1)),
+               ((dx - 14, dy + 14), (1, 0), (0, -1)), ((dx + 14, dy + 14), (-1, 0), (0, -1))]
+    for (cx, cy), (ax, _), (_, ay) in corners:
+        scr.show(f'<path d="M{cx} {cy + ay * 8}L{cx} {cy}L{cx + ax * 8} {cy}" stroke="{ALERT}" '
+                 f'stroke-width="1.5" fill="none"/>', 6.8)
+    scr.text(404, 200, "ROOT CAUSE", "end", 7.0, 11, 1.5, ALERT)
+
+
 CARDS: list[tuple[str, Callable[[], str]]] = [
     ("assets/projects/viper.svg", viper),
     ("assets/projects/crdt-limiter.svg", crdt_limiter),
     ("assets/projects/trustchain.svg", trustchain),
+    ("assets/projects/causa.svg", causa),
 ]
 
 
